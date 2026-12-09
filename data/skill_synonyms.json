@@ -1,0 +1,644 @@
+{
+ "_comment": "Skill synonym dictionary. Structure: category -> canonical skill -> list of synonyms/related terms. Edit freely; no code changes needed. Matching is case-insensitive.",
+ "categories": {
+  "Project Management": {
+   "project management": [
+    "project manager",
+    "managing projects",
+    "project delivery",
+    "project lead",
+    "project coordination"
+   ],
+   "stakeholder management": [
+    "stakeholder engagement",
+    "stakeholder communication",
+    "client liaison",
+    "stakeholder relations"
+   ],
+   "risk management": [
+    "risk assessment",
+    "risk register",
+    "risk mitigation",
+    "risk analysis"
+   ],
+   "scheduling": [
+    "project schedule",
+    "programme management",
+    "primavera",
+    "ms project",
+    "gantt",
+    "critical path"
+   ],
+   "budget management": [
+    "budgeting",
+    "cost control",
+    "cost management",
+    "budget control",
+    "financial planning"
+   ],
+   "agile": [
+    "scrum",
+    "kanban",
+    "sprint planning",
+    "sprints"
+   ],
+   "pmp": [
+    "project management professional",
+    "prince2"
+   ],
+   "scope management": [
+    "change control",
+    "change management",
+    "variation management"
+   ]
+  },
+  "Engineering": {
+   "design": [
+    "engineering design",
+    "detailed design",
+    "design development",
+    "design calculations"
+   ],
+   "autocad": [
+    "cad",
+    "computer aided design",
+    "drafting"
+   ],
+   "quality assurance": [
+    "qa",
+    "quality control",
+    "qc",
+    "quality management",
+    "iso 9001"
+   ],
+   "commissioning": [
+    "testing and commissioning",
+    "site acceptance testing",
+    "sat",
+    "factory acceptance testing",
+    "fat"
+   ],
+   "technical specifications": [
+    "specifications",
+    "technical documentation",
+    "technical drawings"
+   ],
+   "health and safety": [
+    "hse",
+    "ehs",
+    "safety management",
+    "occupational safety",
+    "nebosh",
+    "iosh"
+   ],
+   "root cause analysis": [
+    "rca",
+    "fault finding",
+    "troubleshooting",
+    "failure analysis"
+   ],
+   "maintenance": [
+    "preventive maintenance",
+    "predictive maintenance",
+    "asset maintenance"
+   ]
+  },
+  "Electrical Engineering": {
+   "substation": [
+    "substations",
+    "grid station",
+    "gis",
+    "switchyard"
+   ],
+   "power systems": [
+    "power system analysis",
+    "load flow",
+    "short circuit analysis",
+    "power distribution"
+   ],
+   "etap": [
+    "etap software",
+    "dig silent",
+    "digsilent",
+    "powerfactory"
+   ],
+   "protection and control": [
+    "protection relays",
+    "relay settings",
+    "scada",
+    "protection systems",
+    "relay coordination"
+   ],
+   "transformers": [
+    "power transformers",
+    "distribution transformers",
+    "transformer testing"
+   ],
+   "high voltage": [
+    "hv",
+    "medium voltage",
+    "mv",
+    "132kv",
+    "220kv",
+    "33kv",
+    "11kv"
+   ],
+   "plc": [
+    "programmable logic controller",
+    "automation",
+    "control systems"
+   ],
+   "earthing": [
+    "grounding",
+    "earth grid",
+    "lightning protection"
+   ]
+  },
+  "Software Development": {
+   "python": [
+    "python3",
+    "django",
+    "flask",
+    "fastapi"
+   ],
+   "javascript": [
+    "js",
+    "typescript",
+    "node.js",
+    "nodejs",
+    "react"
+   ],
+   "java": [
+    "spring boot",
+    "jvm"
+   ],
+   "sql": [
+    "postgresql",
+    "mysql",
+    "sql server",
+    "database design",
+    "databases"
+   ],
+   "api development": [
+    "rest api",
+    "restful",
+    "rest apis",
+    "web services",
+    "graphql"
+   ],
+   "git": [
+    "github",
+    "gitlab",
+    "version control",
+    "source control"
+   ],
+   "ci/cd": [
+    "continuous integration",
+    "continuous delivery",
+    "jenkins",
+    "github actions",
+    "devops"
+   ],
+   "testing": [
+    "unit testing",
+    "pytest",
+    "test automation",
+    "tdd",
+    "integration testing"
+   ],
+   "cloud": [
+    "aws",
+    "azure",
+    "gcp",
+    "google cloud",
+    "amazon web services"
+   ],
+   "machine learning": [
+    "ml",
+    "data science",
+    "scikit-learn",
+    "deep learning",
+    "nlp"
+   ]
+  },
+  "IT": {
+   "network administration": [
+    "networking",
+    "cisco",
+    "lan/wan",
+    "tcp/ip",
+    "network security"
+   ],
+   "cybersecurity": [
+    "information security",
+    "infosec",
+    "security audits",
+    "vulnerability management"
+   ],
+   "technical support": [
+    "help desk",
+    "service desk",
+    "it support",
+    "desktop support",
+    "end user support"
+   ],
+   "system administration": [
+    "sysadmin",
+    "windows server",
+    "linux administration",
+    "active directory"
+   ],
+   "virtualization": [
+    "vmware",
+    "hyper-v",
+    "virtual machines",
+    "containers",
+    "docker",
+    "kubernetes"
+   ],
+   "itil": [
+    "it service management",
+    "itsm",
+    "incident management"
+   ],
+   "data analysis": [
+    "data analytics",
+    "power bi",
+    "tableau",
+    "excel analysis",
+    "business intelligence"
+   ]
+  },
+  "Finance": {
+   "financial reporting": [
+    "financial statements",
+    "management accounts",
+    "ifrs",
+    "gaap",
+    "statutory reporting"
+   ],
+   "budgeting and forecasting": [
+    "forecasting",
+    "budget preparation",
+    "financial modelling",
+    "financial modeling"
+   ],
+   "accounts payable": [
+    "ap",
+    "payables",
+    "supplier payments",
+    "vendor payments"
+   ],
+   "accounts receivable": [
+    "ar",
+    "receivables",
+    "credit control",
+    "collections"
+   ],
+   "reconciliation": [
+    "bank reconciliation",
+    "account reconciliation",
+    "ledger reconciliation"
+   ],
+   "auditing": [
+    "internal audit",
+    "external audit",
+    "audit support",
+    "compliance audit"
+   ],
+   "taxation": [
+    "tax compliance",
+    "vat",
+    "sales tax",
+    "withholding tax",
+    "tax returns"
+   ],
+   "variance analysis": [
+    "variance reporting",
+    "cost analysis",
+    "financial analysis"
+   ],
+   "erp": [
+    "sap",
+    "oracle",
+    "quickbooks",
+    "dynamics 365"
+   ]
+  },
+  "Procurement": {
+   "procurement": [
+    "purchasing",
+    "sourcing",
+    "buying",
+    "strategic sourcing"
+   ],
+   "vendor management": [
+    "supplier management",
+    "supplier relationship management",
+    "vendor evaluation",
+    "supplier selection"
+   ],
+   "contract negotiation": [
+    "negotiation",
+    "contract management",
+    "commercial negotiation",
+    "tender negotiation"
+   ],
+   "tendering": [
+    "tender evaluation",
+    "rfq",
+    "rfp",
+    "bid evaluation",
+    "bidding",
+    "tender documents"
+   ],
+   "supply chain": [
+    "logistics",
+    "inventory management",
+    "materials management",
+    "supply planning"
+   ],
+   "purchase orders": [
+    "po",
+    "purchase requisition",
+    "purchase order processing"
+   ],
+   "cost savings": [
+    "cost reduction",
+    "savings",
+    "value engineering"
+   ],
+   "compliance": [
+    "regulatory compliance",
+    "procurement policy",
+    "procurement regulations"
+   ]
+  },
+  "Construction": {
+   "site supervision": [
+    "site management",
+    "site engineer",
+    "construction supervision",
+    "site inspection"
+   ],
+   "construction management": [
+    "construction project",
+    "civil works",
+    "building works",
+    "contractor management"
+   ],
+   "boq": [
+    "bill of quantities",
+    "quantity surveying",
+    "quantity take-off",
+    "measurement"
+   ],
+   "contract administration": [
+    "fidic",
+    "claims management",
+    "variations",
+    "subcontractor management"
+   ],
+   "structural design": [
+    "structural engineering",
+    "etabs",
+    "staad",
+    "sap2000"
+   ],
+   "cost estimation": [
+    "estimating",
+    "cost estimates",
+    "quantity estimation"
+   ],
+   "building codes": [
+    "codes and standards",
+    "bs standards",
+    "iec standards",
+    "ieee standards"
+   ]
+  },
+  "Human Resources": {
+   "recruitment": [
+    "talent acquisition",
+    "hiring",
+    "staffing",
+    "candidate sourcing",
+    "interviewing"
+   ],
+   "employee relations": [
+    "industrial relations",
+    "grievance handling",
+    "disciplinary procedures"
+   ],
+   "payroll": [
+    "salary administration",
+    "compensation and benefits",
+    "c&b",
+    "payroll processing"
+   ],
+   "onboarding": [
+    "induction",
+    "new hire orientation",
+    "employee onboarding"
+   ],
+   "performance management": [
+    "performance appraisal",
+    "performance reviews",
+    "kpi setting",
+    "appraisals"
+   ],
+   "training and development": [
+    "learning and development",
+    "l&d",
+    "training programs",
+    "capacity building"
+   ],
+   "hris": [
+    "hr systems",
+    "hr information system",
+    "workday",
+    "bamboohr"
+   ],
+   "labour law": [
+    "employment law",
+    "labor law",
+    "hr compliance",
+    "hr policies"
+   ]
+  },
+  "Administration": {
+   "office administration": [
+    "administrative support",
+    "office management",
+    "admin support",
+    "clerical"
+   ],
+   "scheduling and calendar management": [
+    "diary management",
+    "calendar management",
+    "appointment scheduling"
+   ],
+   "record keeping": [
+    "filing",
+    "document control",
+    "records management",
+    "data entry"
+   ],
+   "microsoft office": [
+    "ms office",
+    "excel",
+    "word",
+    "powerpoint",
+    "outlook",
+    "office 365",
+    "microsoft 365"
+   ],
+   "minute taking": [
+    "meeting minutes",
+    "minutes of meetings",
+    "meeting coordination"
+   ],
+   "travel coordination": [
+    "travel arrangements",
+    "travel planning",
+    "event coordination",
+    "event planning"
+   ],
+   "correspondence": [
+    "email management",
+    "business correspondence",
+    "report writing",
+    "drafting letters"
+   ]
+  },
+  "Operations": {
+   "process improvement": [
+    "continuous improvement",
+    "lean",
+    "six sigma",
+    "kaizen",
+    "process optimization",
+    "process optimisation"
+   ],
+   "operations management": [
+    "operational management",
+    "operations planning",
+    "operational efficiency"
+   ],
+   "kpi reporting": [
+    "kpis",
+    "performance metrics",
+    "dashboards",
+    "performance reporting",
+    "mis reporting"
+   ],
+   "logistics": [
+    "distribution",
+    "warehousing",
+    "fleet management",
+    "dispatch"
+   ],
+   "vendor coordination": [
+    "third-party coordination",
+    "service level agreements",
+    "sla management"
+   ],
+   "capacity planning": [
+    "resource planning",
+    "resource allocation",
+    "workforce planning"
+   ],
+   "customer service": [
+    "customer support",
+    "client service",
+    "customer relations",
+    "customer satisfaction"
+   ]
+  },
+  "Leadership": {
+   "team leadership": [
+    "leading teams",
+    "team lead",
+    "led a team",
+    "supervising",
+    "team supervision",
+    "people leadership"
+   ],
+   "mentoring": [
+    "coaching",
+    "mentorship",
+    "training junior staff",
+    "staff development"
+   ],
+   "decision making": [
+    "decision-making",
+    "problem solving",
+    "problem-solving",
+    "analytical thinking"
+   ],
+   "strategic planning": [
+    "strategy development",
+    "strategic thinking",
+    "business planning",
+    "long-term planning"
+   ],
+   "cross-functional collaboration": [
+    "cross functional",
+    "cross-functional teams",
+    "interdepartmental coordination",
+    "collaboration"
+   ],
+   "communication": [
+    "communication skills",
+    "presentation skills",
+    "verbal and written communication",
+    "reporting to management"
+   ]
+  },
+  "Management": {
+   "people management": [
+    "line management",
+    "staff management",
+    "managing teams",
+    "team management",
+    "direct reports"
+   ],
+   "budget ownership": [
+    "p&l",
+    "profit and loss",
+    "cost center management",
+    "financial management"
+   ],
+   "business development": [
+    "bd",
+    "new business",
+    "client acquisition",
+    "sales growth",
+    "market development"
+   ],
+   "performance improvement": [
+    "performance optimisation",
+    "efficiency improvement",
+    "productivity improvement"
+   ],
+   "compliance management": [
+    "governance",
+    "policy compliance",
+    "regulatory requirements",
+    "risk and compliance"
+   ],
+   "vendor and client relations": [
+    "client management",
+    "account management",
+    "relationship management",
+    "customer relationship management"
+   ],
+   "reporting": [
+    "management reporting",
+    "executive reporting",
+    "board reporting",
+    "monthly reports"
+   ]
+  }
+ }
+}

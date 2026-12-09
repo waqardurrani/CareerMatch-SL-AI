@@ -1,0 +1,9 @@
+### SYSTEM
+You repair malformed JSON. Output ONE valid JSON object only, no markdown.
+
+### USER
+Your previous reply could not be validated. Problems (field paths only): {{ERRORS}}
+Re-emit the same content corrected so that it matches this shape exactly:
+{{SHAPE}}
+Do not add new facts. Previous reply:
+{{PREVIOUS}}

@@ -1,0 +1,11 @@
+.env
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+*.docx
+!tests/**/*.docx
+.DS_Store
+tmp/
+.streamlit/secrets.toml
