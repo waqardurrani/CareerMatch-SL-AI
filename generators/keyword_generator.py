@@ -65,8 +65,13 @@ def to_plain_text(d: ReportData) -> str:
     return "\n".join(out).strip()
 
 
+def _safe(v: str) -> str:
+    """Escape for embedding in st.markdown HTML: one line (no blank lines) and no '$' (LaTeX trigger)."""
+    return html.escape(" ".join(str(v).split())).replace("$", "&#36;")
+
+
 def to_html(d: ReportData) -> str:
-    e = html.escape
+    e = _safe
     badge = {"High": "cm-high", "Medium": "cm-med", "Low": "cm-low"}
     parts = [f'<div class="cm-score"><strong>{d.relevance.get("score", 0)}/100</strong> relevance indicator'
              f'<span>{e(relevance_sentence(d.relevance).split("/100 ", 1)[1])}</span></div>']

@@ -1,0 +1,43 @@
+# Render Blueprint: Python web service on the FREE plan (Streamlit UI).
+services:
+  - type: web
+    name: careermatch-ai
+    runtime: python
+    plan: free
+    region: frankfurt          # change to the region closest to your users
+    branch: main
+    autoDeploy: true           # redeploy on every push to GitHub
+    buildCommand: pip install --upgrade pip && pip install -r requirements.txt
+    startCommand: streamlit run app.py --server.port $PORT --server.address 0.0.0.0 --server.headless true --browser.gatherUsageStats false
+    healthCheckPath: /_stcore/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.3
+      - key: LLM_PROVIDER
+        value: auto            # auto = every provider that has a key; or e.g. "groq,gemini"
+      - key: OPENROUTER_API_KEY
+        sync: false            # enter in the Render dashboard; never commit keys
+      - key: GROQ_API_KEY
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: APP_ACCESS_CODE
+        sync: false            # optional: restrict early testing
+      - key: OPENROUTER_AUTO_FREE_MODEL
+        value: openrouter/free
+      - key: GROQ_MODELS
+        value: llama-3.3-70b-versatile,openai/gpt-oss-120b,llama-3.1-8b-instant
+      - key: GEMINI_MODELS
+        value: gemini-3.5-flash-lite,gemini-3.8-flash,gemini-2.5-flash-lite
+      - key: MAX_JOB_CHARS
+        value: "12000"
+      - key: MAX_CV_CHARS
+        value: "15000"
+      - key: MAX_OUTPUT_TOKENS
+        value: "2500"
+      - key: MAX_CONCURRENT_ANALYSES
+        value: "2"
+      - key: RATE_LIMIT_PER_CLIENT
+        value: "3"
+      - key: GLOBAL_RATE_LIMIT_PER_HOUR
+        value: "40"

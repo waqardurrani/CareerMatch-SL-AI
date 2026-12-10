@@ -8,4 +8,3 @@ __pycache__/
 !tests/**/*.docx
 .DS_Store
 tmp/
-.streamlit/secrets.toml

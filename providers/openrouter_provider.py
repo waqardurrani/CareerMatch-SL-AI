@@ -9,7 +9,7 @@ import requests
 from config import ALLOWED_FREE_ROUTERS, Settings
 from providers.base_provider import (
     InvalidApiKey, InvalidModelResponse, LLMProvider, LLMResponse, ModelInfo, ModelUnavailable,
-    PaidModelBlocked, ProviderStatus, ProviderUnavailable, RateLimited,
+    PaidModelBlocked, ProviderStatus, ProviderUnavailable, RateLimited, looks_like_daily_quota, safe_error_text,
 )
 
 log = logging.getLogger("careermatch.openrouter")
@@ -48,6 +48,10 @@ class OpenRouterProvider(LLMProvider):
         if self._s.openrouter_app_url:
             h["HTTP-Referer"] = self._s.openrouter_app_url
         return h
+
+    @property
+    def auto_model_id(self) -> str:
+        return self._s.openrouter_auto_model
 
     def is_model_allowed(self, model: str) -> bool:
         return is_free_model_id(model)
@@ -129,7 +133,7 @@ class OpenRouterProvider(LLMProvider):
         if status == 404:
             raise ModelUnavailable()
         if status == 429:
-            raise RateLimited()
+            raise RateLimited(retry_after=_retry_after(resp), daily=looks_like_daily_quota(safe_error_text(resp)))
         if status in (408, 502, 503, 504) or status >= 500:
             raise ProviderUnavailable()
         if status >= 400:
@@ -141,7 +145,7 @@ class OpenRouterProvider(LLMProvider):
         if isinstance(body, dict) and body.get("error"):
             code = (body["error"] or {}).get("code")
             if code == 429:
-                raise RateLimited()
+                raise RateLimited(retry_after=_retry_after(resp))
             if code in (401, 403):
                 raise InvalidApiKey()
             if code in (402, 404):

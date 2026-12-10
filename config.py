@@ -43,6 +43,16 @@ class Settings:
     openrouter_fallback_models: tuple[str, ...] = ()
     openrouter_app_url: str = ""
     openrouter_app_title: str = "CareerMatch AI"
+    openrouter_rpm: int = 20
+    openrouter_rpd: int = 50          # 1000 once >= $10 credits were ever purchased
+    groq_api_key: str = field(default="", repr=False)
+    groq_models: tuple[str, ...] = ("llama-3.3-70b-versatile", "openai/gpt-oss-120b", "llama-3.1-8b-instant")
+    gemini_api_key: str = field(default="", repr=False)
+    gemini_models: tuple[str, ...] = ("gemini-3.5-flash-lite", "gemini-3.8-flash", "gemini-2.5-flash-lite")
+    gemini_rpm: int = 5
+    gemini_rpd: int = 0               # 0 = not enforced locally (HTTP 429 handling still applies)
+    enabled_providers: tuple[str, ...] = ()   # empty = every provider that has a key
+    default_cooldown_seconds: int = 60
     enable_mock_in_ui: bool = False
 
     max_job_chars: int = 12000
@@ -65,11 +75,19 @@ class Settings:
     fetch_timeout_seconds: int = 10
     fetch_max_bytes: int = 1_000_000
     fetch_max_redirects: int = 3
-    temp_file_ttl_seconds: int = 900
 
     @property
     def has_api_key(self) -> bool:
         return bool(self.openrouter_api_key)
+
+    @property
+    def configured_providers(self) -> tuple[str, ...]:
+        """Providers that have a key and are not excluded via LLM_PROVIDER."""
+        keys = {"openrouter": self.openrouter_api_key, "groq": self.groq_api_key, "gemini": self.gemini_api_key}
+        names = [n for n, k in keys.items() if k]
+        if self.enabled_providers:
+            names = [n for n in names if n in self.enabled_providers]
+        return tuple(names)
 
     @property
     def normalised_weights(self) -> tuple[float, float, float]:
@@ -78,17 +96,35 @@ class Settings:
         return (w[0] / total, w[1] / total, w[2] / total)
 
 
+def _csv(name: str, default: tuple[str, ...]) -> tuple[str, ...]:
+    raw = os.getenv(name, "")
+    items = tuple(m.strip() for m in raw.split(",") if m.strip())
+    return items or default
+
+
 def load_settings() -> Settings:
+    provider_choice = os.getenv("LLM_PROVIDER", "auto").strip().lower() or "auto"
+    enabled = tuple(p for p in (x.strip() for x in provider_choice.split(",")) if p in {"openrouter", "groq", "gemini"})
     fallback = tuple(
         m.strip() for m in os.getenv("OPENROUTER_FALLBACK_FREE_MODELS", "").split(",") if m.strip()
     )
     return Settings(
-        llm_provider=os.getenv("LLM_PROVIDER", "auto").strip().lower() or "auto",
+        llm_provider=provider_choice,
+        enabled_providers=enabled,
         openrouter_api_key=os.getenv("OPENROUTER_API_KEY", "").strip(),
         openrouter_auto_model=os.getenv("OPENROUTER_AUTO_FREE_MODEL", "openrouter/free").strip(),
         openrouter_fallback_models=fallback,
         openrouter_app_url=os.getenv("OPENROUTER_APP_URL", "").strip(),
         openrouter_app_title=os.getenv("OPENROUTER_APP_TITLE", "CareerMatch AI").strip(),
+        openrouter_rpm=_int("OPENROUTER_RPM", 20),
+        openrouter_rpd=_int("OPENROUTER_RPD", 50),
+        groq_api_key=os.getenv("GROQ_API_KEY", "").strip(),
+        groq_models=_csv("GROQ_MODELS", Settings.groq_models),
+        gemini_api_key=(os.getenv("GEMINI_API_KEY") or os.getenv("GOOGLE_API_KEY") or "").strip(),
+        gemini_models=_csv("GEMINI_MODELS", Settings.gemini_models),
+        gemini_rpm=_int("GEMINI_RPM", 5),
+        gemini_rpd=_int("GEMINI_RPD", 0),
+        default_cooldown_seconds=_int("PROVIDER_COOLDOWN_SECONDS", 60),
         enable_mock_in_ui=_bool("ENABLE_MOCK_IN_UI", False),
         max_job_chars=_int("MAX_JOB_CHARS", 12000),
         max_cv_chars=_int("MAX_CV_CHARS", 15000),

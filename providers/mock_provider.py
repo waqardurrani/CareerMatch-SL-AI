@@ -25,6 +25,10 @@ class MockProvider(LLMProvider):
         self.canned = list(canned or [])
         self.calls: list[dict] = []
 
+    @property
+    def auto_model_id(self) -> str:
+        return MOCK_MODEL_ID
+
     def list_available_models(self) -> list[ModelInfo]:
         return [ModelInfo(MOCK_MODEL_ID, "Mock model (offline demo)", self.name, True, None)]
 

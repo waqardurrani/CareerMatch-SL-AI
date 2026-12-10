@@ -7,7 +7,6 @@ import time
 
 from config import Settings
 from providers.base_provider import LLMProvider, ModelInfo, ProviderError
-from providers.openrouter_provider import is_free_model_id
 
 log = logging.getLogger("careermatch.registry")
 AUTO_VALUE = "__auto__"
@@ -21,11 +20,6 @@ class ModelRegistry:
         self._catalog_ok = True
         self._lock = threading.Lock()
 
-    def _auto_id(self) -> str:
-        if self.provider.name == "mock":
-            return self.provider.list_available_models()[0].id
-        return self.settings.openrouter_auto_model
-
     def models(self, force: bool = False) -> list[ModelInfo]:
         with self._lock:
             if self._cache and not force and time.time() - self._fetched < self.ttl:
@@ -36,30 +30,27 @@ class ModelRegistry:
             except ProviderError:
                 self._catalog_ok = False
                 found = [ModelInfo(m, m, self.provider.name, True) for m in self.settings.openrouter_fallback_models
-                         if self.provider.name != "openrouter" or is_free_model_id(m)]
+                         if self.provider.is_model_allowed(m)]
             self._cache, self._fetched = found, time.time()
             return list(found)
 
     def choices(self) -> list[tuple[str, str]]:
-        """(label, value) pairs for the UI dropdown."""
-        out = [(f"Automatic Free Model ({self._auto_id()})", AUTO_VALUE)]
+        """(label, value) pairs for the UI selector."""
+        out = [(self.provider.auto_label, AUTO_VALUE)]
         for m in self.models():
-            if m.id == self._auto_id():
+            if m.id == self.provider.auto_model_id:
                 continue
-            out.append((f"{m.name} - {self.provider.display_name.split(' (')[0]}", m.id))
+            out.append((self.provider.model_choice_label(m), m.id))
         return out
 
     def resolve(self, selection: str | None) -> str:
-        """Return a concrete, allowed model id. Never returns a non-free id."""
-        if not selection or selection == AUTO_VALUE:
-            return self._auto_id()
-        if not self.provider.is_model_allowed(selection):
-            return self._auto_id()
+        """Return a concrete, allowed model id (or the provider's automatic id). Never a non-free id."""
+        if not selection or selection == AUTO_VALUE or not self.provider.is_model_allowed(selection):
+            return self.provider.auto_model_id
         return selection
 
     def describe(self, selection: str | None) -> str:
-        mid = self.resolve(selection)
-        return f"{mid} via {self.provider.display_name}"
+        return self.provider.describe_model(self.resolve(selection))
 
     @property
     def catalog_ok(self) -> bool:

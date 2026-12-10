@@ -45,12 +45,14 @@ class AnalysisBundle:
     cv_text: str
     gaps: list[str] = field(default_factory=list)
     model_label: str = ""
+    models_used: list[str] = field(default_factory=list)
 
 
 @dataclass
 class GeneratedOutputs:
     result: GenerationResult
     warnings: list[str] = field(default_factory=list)
+    models_used: list[str] = field(default_factory=list)
 
 
 def _precomputed(job_text: str, cv_text: str, pjob: job_parser.ParsedJob, pcv: cv_parser.ParsedCV) -> dict:
@@ -72,8 +74,10 @@ class AnalysisEngine:
         self.matcher = matcher or SkillMatcher()
 
     # ---------------------------------------------------------------- LLM call + correction
-    def _call_validated(self, messages: list[dict], model: str, model_cls, max_tokens: int):
+    def _call_validated(self, messages: list[dict], model: str, model_cls, max_tokens: int, used: list[str] | None = None):
+        used = used if used is not None else []
         resp = self.provider.generate(messages, model, max_tokens, temperature=0.3)
+        used.append(f"{resp.provider}: {resp.model}")
         try:
             return parse_model_output(resp.text, model_cls)
         except InvalidAIResponse as first:
@@ -82,6 +86,7 @@ class AnalysisEngine:
             fix = prompt_manager.render("correction_prompt", ERRORS=first.summary, SHAPE=shape,
                                         PREVIOUS=resp.text[:6000])
             resp2 = self.provider.generate(fix, model, max_tokens, temperature=0.0)
+            used.append(f"{resp2.provider}: {resp2.model}")
             return parse_model_output(resp2.text, model_cls)  # raises InvalidAIResponse if still bad
 
     # ---------------------------------------------------------------- request 1
@@ -102,7 +107,8 @@ class AnalysisEngine:
         payload = {"task": "analysis", "company": company, "job_text": job_text, "cv_text": cv_text,
                    "precomputed": _precomputed(job_text, cv_text, pjob, pcv), "lexical_hints": hints}
         msgs = prompt_manager.render_input("analysis_prompt", payload)
-        analysis: AnalysisResult = self._call_validated(msgs, model, AnalysisResult, self.s.max_output_tokens)
+        used: list[str] = []
+        analysis: AnalysisResult = self._call_validated(msgs, model, AnalysisResult, self.s.max_output_tokens, used)
 
         title, source = self._resolve_title(pjob, analysis, manual_title)
         say("Verifying evidence against your CV...")
@@ -116,7 +122,7 @@ class AnalysisEngine:
         rel = relevance_score(entries, self.s.normalised_weights)
         info = {"name": pcv.name or analysis.candidate_name or "", "email": pcv.email or "",
                 "phone": pcv.phone or "", "linkedin": pcv.linkedin or ""}
-        return AnalysisBundle(title, source, company, analysis, rel, info, cv_text, gaps, model_label)
+        return AnalysisBundle(title, source, company, analysis, rel, info, cv_text, gaps, model_label, used)
 
     def _resolve_title(self, pjob, analysis: AnalysisResult, manual: str) -> tuple[str, str]:
         if pjob.title and pjob.title_source == "label":
@@ -153,7 +159,8 @@ class AnalysisEngine:
         payload = {"task": task, "job_title": bundle.job_title, "company": bundle.company,
                    "analysis": json.loads(a.model_dump_json()), "candidate_has_name": bool(bundle.cv_info.get("name"))}
         msgs = prompt_manager.render_input("generation_prompt", payload, TASK_INSTRUCTION=_TASK_TEXT[task])
-        result: GenerationResult = self._call_validated(msgs, model, GenerationResult, self.s.max_output_tokens)
+        used: list[str] = []
+        result: GenerationResult = self._call_validated(msgs, model, GenerationResult, self.s.max_output_tokens, used)
         result, _ = apply_recommendation_guardrails(result, bundle.cv_text, bundle.gaps)
         warnings = check_cover_letter(result.cover_letter.paragraphs, bundle.gaps)
-        return GeneratedOutputs(result, warnings)
+        return GeneratedOutputs(result, warnings, used)

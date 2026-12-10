@@ -13,7 +13,7 @@ from providers.mock_provider import MockProvider
 from config import Settings
 from security import input_validation as iv
 from security.rate_limiter import RateLimitExceeded, RateLimiter
-from security.privacy import TempFileManager, PRIVACY_NOTICE
+from security.privacy import PRIVACY_NOTICE
 
 
 @pytest.mark.parametrize("url", [
@@ -220,18 +220,7 @@ def test_mock_provider_needs_no_key_and_never_networks(monkeypatch):
 def test_privacy_notice_content():
     low = PRIVACY_NOTICE.lower()
     assert "external" in low and "retention" in low and "cannot guarantee" in low
-
-
-def test_temp_files_cleaned(tmp_path):
-    tm = TempFileManager(ttl_seconds=60, base_dir=str(tmp_path / "t"))
-    path = tm.write_bytes("CV Report.docx", b"data")
-    assert tm.list_files()
-    assert tm.cleanup_expired(now=time.time() + 10_000) == 1
-    assert not tm.list_files()
-    tm.write_bytes("../../evil.docx", b"x")
-    assert all(str(f).startswith(str(tm.base)) for f in tm.list_files())
-    tm.cleanup_all()
-    assert not (tmp_path / "t").exists()
+    assert all(p in low for p in ("openrouter", "groq", "gemini")) and "improve" in low
 
 
 def test_logging_does_not_contain_cv_text(engine, caplog):
